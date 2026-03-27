@@ -1,0 +1,55 @@
+<div class="container">
+  <h1 mat-dialog-title>{{ "Thêm danh mục mới" | uppercase }}</h1>
+  <section>
+    <!--TODO: add more fields here-->
+    <div class="container mt-5">
+      <form [formGroup]="createForm">
+        <div class="form-group mb-3">
+          <label for="name">Tên danh mục:</label>
+          <input required formControlName="name" type="text" class="form-control" id="name"
+            placeholder="Nhập tên danh mục" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="description">Mô tả danh mục:</label>
+          <input required formControlName="description" type="text" class="form-control" id="description"
+            placeholder="Nhập mô tả danh mục" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="slug">Slug:</label>
+          <input required formControlName="slug" type="text" class="form-control" id="slug"
+            placeholder="Nhập slug" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="cssClass">Css class:</label>
+          <input required formControlName="cssClass" type="text" class="form-control" id="cssClass"
+            placeholder="Nhập css icon" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="parentCategoryId">Loại sản phẩm:</label>
+          <select
+            class="form-select"
+            aria-label="Default select example"
+            formControlName="parentCategoryId"
+            id="parentCategoryId"
+          >
+            <option value="" disabled>Chọn loại sản phẩm cha tương ứng:</option>
+            <option *ngFor = "let parentCategory of parentCategoryList" [value]="parentCategory.categoryId">{{parentCategory.categoryName}}</option>
+          </select>
+        </div>
+        <div class="d-flex mb-3 justify-content-end">
+          <div class="pe-3">
+            <button type="submit" class="btn btn-primary" (click)="closePopUp()">
+              Hủy
+            </button>
+          </div>
+
+          <div class="pb-3">
+            <button type="submit" class="btn btn-primary" (click)="processCreate()">
+              Tạo mới
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
